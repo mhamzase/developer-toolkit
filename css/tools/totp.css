@@ -1,0 +1,180 @@
+/* ============================================================
+ * File: css/tools/totp.css
+ * Module: Tool CSS: TOTP Generator
+ * Purpose: Secret setup, live code, countdown, QR and verify UI.
+ * ============================================================ */
+
+.dt-totp-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  min-width: 0;
+}
+
+.dt-totp-secret-row,
+.dt-totp-verify-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dt-totp-secret-row .dt-input,
+.dt-totp-verify-row .dt-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dt-totp-secret-row .dt-btn,
+.dt-totp-verify-row .dt-btn {
+  flex: 0 0 auto;
+}
+
+.dt-totp-actions,
+.dt-totp-controls {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dt-totp-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.dt-totp-control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dt-totp-control .dt-select {
+  width: 132px;
+}
+
+.dt-totp-code-body {
+  align-items: center;
+  text-align: center;
+}
+
+.dt-totp-code {
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: clamp(2.4rem, 10vw, 4.5rem);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.dt-totp-remaining,
+.dt-totp-next {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+}
+
+.dt-totp-next {
+  font-family: var(--font-mono);
+}
+
+.dt-totp-progress {
+  width: min(100%, 420px);
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: var(--color-surface-muted, var(--color-border));
+}
+
+.dt-totp-progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--color-accent, var(--color-primary));
+  transition: width 240ms linear;
+}
+
+.dt-totp-qr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  padding: var(--space-3);
+  border: var(--border-thin) dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.dt-totp-qr-holder {
+  width: min(220px, 100%);
+  line-height: 0;
+}
+
+.dt-totp-qr-holder svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dt-totp-qr-empty {
+  max-width: 340px;
+  color: var(--color-text-muted);
+  text-align: center;
+  line-height: var(--lh-snug);
+}
+
+.dt-totp-body .dt-textarea {
+  min-height: 76px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dt-totp-result {
+  display: none;
+  padding: var(--space-3);
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+}
+
+.dt-totp-result:not(:empty) {
+  display: block;
+}
+
+.dt-totp-result--match {
+  border-color: var(--color-success);
+  background-color: var(--color-success-soft);
+  color: var(--color-text);
+}
+
+.dt-totp-result--mismatch {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-soft);
+  color: var(--color-text);
+}
+
+@media (max-width: 640px) {
+  .dt-totp-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .dt-totp-controls {
+    align-items: stretch;
+  }
+
+  .dt-totp-control {
+    flex: 1 1 132px;
+  }
+
+  .dt-totp-control .dt-select {
+    width: 100%;
+  }
+
+  .dt-totp-actions .dt-btn {
+    flex: 1 1 calc(50% - 4px);
+  }
+}

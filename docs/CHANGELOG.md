@@ -15,6 +15,13 @@ All notable changes to Developer Toolkit.
 - bcrypt Hash Generator: PHP and Laravel compatible $2y$
   hash generation with selectable cost, plus verification
   for $2y$, $2b$ and $2a$ hashes. Passwords are never saved.
+- TOTP Generator: local two-factor code generation and
+  verification, random Base32 secrets, otpauth URI parsing,
+  and authenticator setup QR codes. Secrets are never saved.
+- .env Editor & Validator: paste or upload dotenv files,
+  edit variables with masked values, validate duplicates and
+  formatting by line, sort variables, and export cleaned,
+  masked or JSON copies. File content is never saved.
 - Website pages for the new tools, with SEO content and
   sitemap entries generated from the shared tool registry.
 

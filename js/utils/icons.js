@@ -254,6 +254,24 @@
     /* Bookmark (saved snippets) */
     bookmark:
       '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+
+    /* Timer (TOTP codes) */
+    timer:
+      '<path d="M10 2h4"/>' +
+      '<path d="M12 14l3-3"/>' +
+      '<circle cx="12" cy="14" r="8"/>',
+
+    /* Sliders (environment settings) */
+    sliders:
+      '<path d="M4 21v-7"/>' +
+      '<path d="M4 10V3"/>' +
+      '<path d="M12 21v-9"/>' +
+      '<path d="M12 8V3"/>' +
+      '<path d="M20 21v-5"/>' +
+      '<path d="M20 12V3"/>' +
+      '<path d="M2 14h4"/>' +
+      '<path d="M10 8h4"/>' +
+      '<path d="M18 16h4"/>',
   };
 
   /**

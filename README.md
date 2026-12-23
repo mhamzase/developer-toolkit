@@ -69,7 +69,7 @@ All processing happens locally in your browser. No data is sent anywhere, ever.
 
 The only permissions requested are the ones needed for functionality, and each one is documented in the source.
 
-For tools where the input is genuinely sensitive, like JWT tokens, passwords, and raw hashes, nothing is persisted between sessions. Ever.
+For tools where the input is genuinely sensitive, like JWT tokens, passwords, raw hashes, TOTP secrets, and .env files, nothing is persisted between sessions. Ever.
 
 ---
 

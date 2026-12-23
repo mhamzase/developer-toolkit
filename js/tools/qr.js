@@ -384,6 +384,15 @@
     );
   }
 
+  /* Shared with tools that need a QR code, such as TOTP setup.
+     The encoder is local and deterministic; callers only pass
+     the text they want encoded and receive SVG markup back. */
+  DT.utils = DT.utils || {};
+  DT.utils.qr = {
+    encode: encodeQr,
+    toSvg: gridToSvg,
+  };
+
   DT.tools.qr = {
     id: "qr",
     name: "QR Code Generator",

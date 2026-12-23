@@ -15,7 +15,7 @@ Developer Toolkit does not collect, transmit, or share any user data.
 
 The extension uses Chrome's local storage to save your preferences, such as your theme choice, pinned favorites, and recently used tools. Saved Snippets also stores the snippets you explicitly save. This data never leaves your device. It is not accessible to the developer or any third party.
 
-Some tools, such as JWT Decoder, Hash Generator, Password Generator, and bcrypt Hash Generator, do not persist their input at all. Any data you paste into those tools is discarded when you close the extension window.
+Some tools, such as JWT Decoder, Hash Generator, Password Generator, bcrypt Hash Generator, TOTP Generator, and .env Editor & Validator, do not persist their input at all. Any data you paste into those tools is discarded when you close the extension window.
 
 ## Permissions
 

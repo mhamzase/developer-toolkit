@@ -256,6 +256,21 @@ Run this before every release.
 - [ ] A wrong password reports no match; a malformed hash shows a clear error
 - [ ] A PHP or Laravel generated hash verifies correctly
 
+### TOTP Generator
+- [ ] A known Base32 secret shows a live code, countdown and next code
+- [ ] Generate secret creates a valid secret and the QR code scans into an authenticator app
+- [ ] Pasting an otpauth URI fills secret, issuer, account, digits, period and algorithm
+- [ ] Current, previous and next window codes verify; a wrong code reports no match
+- [ ] Leaving and reopening the tool does not restore the secret
+
+### .env Editor & Validator
+- [ ] Paste, upload and Laravel sample loading all populate the variable table
+- [ ] Values are masked by default and Show values reveals them in the table and output preview
+- [ ] Duplicate keys, empty values, invalid lines, mismatched quotes and undefined references show line numbers
+- [ ] Editing, adding, removing, searching and sorting variables updates the cleaned output
+- [ ] Cleaned, masked and JSON copies work, and Download saves a .env file
+- [ ] Leaving and reopening the tool does not restore file content
+
 ## 4c. Platform integrations (Phase 3, Chrome only)
 - [ ] `npm install && npm test` smoke suite is green
 - [ ] Settings shows "Open in Side Panel"; the app docks and every tool works at panel width

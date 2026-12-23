@@ -96,6 +96,8 @@ const SLUGS = {
   fakedata: "fake-data-generator",
   snippets: "saved-snippets",
   bcrypt: "bcrypt-generator",
+  totp: "totp-generator",
+  env: "env-editor",
 };
 
 /* Extension runtime files the website loads, in popup.html order.
@@ -122,6 +124,11 @@ const RUNTIME_JS = [
   "js/ui/dl-button.js",
   "js/ui/filedrop.js",
 ];
+/* Extra tool scripts a page needs before its own tool mounts.
+ * TOTP reuses the QR tool encoder for authenticator setup codes. */
+const TOOL_EXTRA_SCRIPTS = {
+  totp: ["js/tools/qr.js"],
+};
 const RUNTIME_CSS = [
   "css/variables.css",
   "css/themes.css",
@@ -280,8 +287,8 @@ const FAQ = [
 /* ---------------- Per-category landing intros ---------------- */
 
 const CATEGORY_INTRO = {
-  Data: "Data tools help you work with the formats developers touch every day: JSON, YAML, XML, SQL and CSS. Format and validate messy payloads, convert between formats, query documents and generate matching types, all locally in your browser, so real payloads from real systems never leave your machine.",
-  Security: "Security tools for tokens, hashes, passwords and encrypted text. Decode and sign JWTs, generate MD5 and SHA hashes with HMAC, create and verify bcrypt password hashes, and encrypt text with AES-256-GCM. These are exactly the jobs you should never paste into a random server, so everything here runs on your device only.",
+  Data: "Data tools help you work with the formats developers touch every day: JSON, YAML, XML, SQL, CSS and dotenv files. Format and validate messy payloads, edit environment variables with masked values, convert between formats, query documents and generate matching types, all locally in your browser, so real payloads from real systems never leave your machine.",
+  Security: "Security tools for tokens, hashes, passwords, two-factor codes and encrypted text. Decode and sign JWTs, generate MD5 and SHA hashes with HMAC, create and verify bcrypt password hashes, generate and verify TOTP codes, and encrypt text with AES-256-GCM. These are exactly the jobs you should never paste into a random server, so everything here runs on your device only.",
   Encoding: "Encoding tools convert text between the representations the web uses: Base64, URL percent encoding and HTML entities. Useful for debugging data URIs, query strings, headers and markup, with UTF-8 handled correctly throughout.",
   Generators: "Generators create the values your code and designs need: UUIDs, ULIDs and Nano IDs, strong passwords and passphrases, realistic test records, QR codes, and complete favicon sets. Values are created with the browser crypto APIs where randomness matters, and nothing is sent anywhere.",
   Conversion: "Conversion tools translate everyday values between units and formats: Unix timestamps to readable dates, text between letter cases, and images between PNG, JPEG and WebP with resizing and compression. Quick answers without a spreadsheet or a script.",
@@ -803,6 +810,32 @@ const CONTENT = {
       "Generated hashes use the PHP and Laravel compatible $2y$ format with a fresh random salt.",
       "Verification also accepts $2b$ and $2a$ hashes.",
       "bcrypt uses only the first 72 bytes of a password, matching PHP behaviour.",
+    ],
+  },
+  totp: {
+    intro: "The TOTP Generator creates and verifies time-based one-time passwords for two-factor authentication testing. Paste a Base32 secret or an otpauth URI, generate a fresh secret, scan the setup QR code with an authenticator app, and check codes across the previous, current and next time windows. The secret is processed locally and is never saved or sent anywhere.",
+    howTo: [
+      "Paste a Base32 secret or otpauth URI, or generate a new secret.",
+      "Add the issuer and account, then choose digits, period and algorithm if your app uses non-standard settings.",
+      "Copy the current code, scan the QR code, or verify a code from your authenticator app.",
+    ],
+    points: [
+      "Standard settings are supported by default: 6 digits, a 30 second period and SHA1.",
+      "Verification checks the previous, current and next windows, which helps diagnose small clock differences.",
+      "The secret stays in the page only and is cleared when you leave the tool.",
+    ],
+  },
+  env: {
+    intro: "The .env Editor and Validator helps you clean up dotenv files without uploading secrets to a server. Paste or upload a file, edit variables in a searchable table with masked values, find duplicate keys and formatting problems by line number, then copy or download the cleaned result. Comments and blank lines are preserved.",
+    howTo: [
+      "Paste .env content, upload a file, or load the Laravel sample.",
+      "Review the validation list, search variables, and edit keys or values in the table.",
+      "Sort variables if needed, then copy the cleaned file, a masked copy, or JSON.",
+    ],
+    points: [
+      "Values are masked by default, which makes screenshots and screen sharing safer.",
+      "Duplicate keys, empty values, mismatched quotes and undefined variable references are reported with line numbers.",
+      "The file is processed locally and is never saved or sent anywhere.",
     ],
   },
 };
@@ -1679,6 +1712,7 @@ function main() {
     const scripts = [
       "site/web-shim.js",
       ...RUNTIME_JS,
+      ...(TOOL_EXTRA_SCRIPTS[tool.id] || []),
       "js/tools/" + tool.id + ".js",
       "site/web-boot.js",
       /* Tool pages only: the win-ask install card. Home, category

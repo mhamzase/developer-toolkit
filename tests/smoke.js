@@ -112,7 +112,7 @@ async function main() {
   check("footer version matches manifest", doc.body.textContent.includes(manifest.version));
   check(
     "registry includes the new tools",
-    ["fakedata", "snippets", "bcrypt"].every((id) => ids.includes(id)),
+    ["fakedata", "snippets", "bcrypt", "totp", "env"].every((id) => ids.includes(id)),
   );
 
   const errs = [];
@@ -356,6 +356,126 @@ async function main() {
     "bcrypt verifies PHP known-answer hash",
     ws().querySelector("#dt-bcrypt-verify-result").textContent.includes("Match."),
   );
+
+  /* --- TOTP: RFC vectors, URI parsing, QR and verification --- */
+  const totpSha1 = await window.eval(
+    "DT.tools.totp._internals.codeAtTime('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', 59000, 8, 30, 'SHA1')",
+  );
+  const totpSha256 = await window.eval(
+    "DT.tools.totp._internals.codeAtTime('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZA', 59000, 8, 30, 'SHA256')",
+  );
+  const totpSha512 = await window.eval(
+    "DT.tools.totp._internals.codeAtTime('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNA', 59000, 8, 30, 'SHA512')",
+  );
+  check(
+    "totp matches RFC 6238 vectors",
+    totpSha1 === "94287082" && totpSha256 === "46119246" && totpSha512 === "90693936",
+  );
+
+  window.eval("DT.core.router.go('tool', { toolId: 'totp' })");
+  await tick(20);
+  setVal(
+    ws().querySelector("#dt-totp-secret"),
+    "otpauth://totp/Zase:user%40example.com?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=Zase&algorithm=SHA1&digits=6&period=30",
+    "change",
+  );
+  await tick(100);
+  check(
+    "totp parses otpauth URI",
+    ws().querySelector("#dt-totp-issuer").value === "Zase" &&
+      ws().querySelector("#dt-totp-account").value === "user@example.com",
+  );
+  const currentTotp = ws().querySelector("#dt-totp-code").textContent.replace(/\s+/g, "");
+  check("totp shows current code", /^\d{6}$/.test(currentTotp));
+  check(
+    "totp builds setup URI and QR",
+    ws().querySelector("#dt-totp-uri").value.startsWith("otpauth://totp/") &&
+      !!ws().querySelector("#dt-totp-qr svg"),
+  );
+  setVal(ws().querySelector("#dt-totp-verify-code"), currentTotp);
+  btnByText(ws(), "Verify code").click();
+  await tick(100);
+  check(
+    "totp verifies current code",
+    ws().querySelector("#dt-totp-verify-result").textContent.includes("Match."),
+  );
+  setVal(
+    ws().querySelector("#dt-totp-verify-code"),
+    currentTotp === "000000" ? "111111" : "000000",
+  );
+  btnByText(ws(), "Verify code").click();
+  await tick(100);
+  check(
+    "totp rejects wrong code",
+    ws().querySelector("#dt-totp-verify-result").textContent.includes("No match."),
+  );
+  btnByText(ws(), "Generate secret").click();
+  await tick(100);
+  check(
+    "totp generates a Base32 secret",
+    ws().querySelector("#dt-totp-secret").value.replace(/\s+/g, "").length === 32,
+  );
+
+  /* --- .env: parse, validate, mask, edit, search and sort --- */
+  window.eval("DT.core.router.go('tool', { toolId: 'env' })");
+  await tick(20);
+  setVal(ws().querySelector("#dt-env-source"), [
+    "# App",
+    "APP_NAME=\"Zase Demo\"",
+    "DB_HOST=127.0.0.1",
+    "DB_PASSWORD=super-secret",
+    "DB_HOST=localhost",
+    "EMPTY_VALUE=",
+    "BROKEN LINE",
+    "REFERENCE=${MISSING_KEY}",
+  ].join("\n"));
+  await tick(30);
+  check(
+    "env reports validation issues with lines",
+    ws().querySelector("#dt-env-issues").textContent.includes("Duplicate key") &&
+      ws().querySelector("#dt-env-issues").textContent.includes("Line 7") &&
+      ws().querySelector("#dt-env-issues").textContent.includes("MISSING_KEY"),
+  );
+  check(
+    "env masks values by default",
+    ws().querySelector(".dt-env-value").type === "password" &&
+      !ws().querySelector("#dt-env-output").value.includes("super-secret") &&
+      ws().querySelector("#dt-env-output").value.includes("DB_PASSWORD=********"),
+  );
+  btnByText(ws(), "Show values").click();
+  check(
+    "env show values reveals output",
+    ws().querySelector("#dt-env-output").value.includes("DB_PASSWORD=super-secret"),
+  );
+  const hostInputs = [...ws().querySelectorAll(".dt-env-row")]
+    .filter((row) => row.querySelector(".dt-env-key").value === "DB_HOST")
+    .map((row) => row.querySelector(".dt-env-value"));
+  setVal(hostInputs[0], "db.internal");
+  check(
+    "env table edit updates source",
+    ws().querySelector("#dt-env-source").value.includes("DB_HOST=db.internal"),
+  );
+  setVal(ws().querySelector("#dt-env-search"), "password");
+  check(
+    "env search filters variables",
+    ws().querySelectorAll(".dt-env-row").length === 1 &&
+      ws().querySelector(".dt-env-key").value === "DB_PASSWORD",
+  );
+  setVal(ws().querySelector("#dt-env-search"), "");
+  btnByText(ws(), "Sort A to Z").click();
+  check(
+    "env sort orders variables",
+    ws().querySelector(".dt-env-key").value === "APP_NAME",
+  );
+  btnByText(ws(), "Add variable").click();
+  check(
+    "env add variable creates a row",
+    [...ws().querySelectorAll(".dt-env-key")].some((input) => input.value === "NEW_VARIABLE"),
+  );
+  const envJson = window.eval(
+    "DT.tools.env._internals.entriesToJson(DT.tools.env._internals.parseEnv('A=1\\nB=\"two words\"'))",
+  );
+  check("env converts to JSON", JSON.parse(envJson).B === "two words");
 
   console.log("SMOKE PASS " + pass + " FAIL " + fail);
   if (failed.length) console.log("FAILED: " + failed.join(" | "));
