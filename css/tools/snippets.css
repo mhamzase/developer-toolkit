@@ -1,0 +1,133 @@
+/* ============================================================
+ * File: css/tools/snippets.css
+ * Module: Tool CSS: Saved Snippets
+ * Purpose: Editor form and responsive saved-snippet cards.
+ * ============================================================ */
+
+.dt-snippets-editor,
+.dt-snippets-library {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.dt-snippets-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.dt-snippets-editor .dt-textarea {
+  min-height: 150px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.dt-snippets-editor-actions,
+.dt-snippet-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dt-snippets-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.dt-snippet-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.dt-snippet-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.dt-snippet-title {
+  min-width: 0;
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  overflow-wrap: anywhere;
+}
+
+.dt-snippet-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 0 1 auto;
+}
+
+.dt-snippets-date {
+  color: var(--color-text-subtle);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+
+.dt-snippet-preview {
+  max-height: 150px;
+  margin: 0;
+  padding: var(--space-3);
+  overflow: auto;
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-input-bg);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-snug);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dt-snippets-empty {
+  padding: var(--space-6) var(--space-4);
+  border: var(--border-thin) dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-muted);
+  text-align: center;
+  line-height: var(--lh-snug);
+}
+
+.dt-snippets-empty-title {
+  margin-bottom: 4px;
+  color: var(--color-text);
+  font-weight: var(--fw-bold);
+}
+
+@media (max-width: 640px) {
+  .dt-snippets-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .dt-snippet-card-head {
+    flex-direction: column;
+  }
+
+  .dt-snippet-meta {
+    justify-content: flex-start;
+  }
+
+  .dt-snippet-actions .dt-btn {
+    flex: 1 1 calc(50% - 4px);
+  }
+}

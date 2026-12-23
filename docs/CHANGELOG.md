@@ -2,6 +2,22 @@
 
 All notable changes to Developer Toolkit.
 
+## [Unreleased]
+
+### Added
+- Fake Data Generator: realistic local test records with
+  selectable fields and row count, exported as JSON, CSV or
+  SQL INSERT statements. Emails use example.com and phone
+  numbers use the reserved fictional 555-01xx range.
+- Saved Snippets: a device-local snippet library with title,
+  tag, search, pinning, one-click copy, edit, confirmed
+  delete, and JSON export/import backup.
+- bcrypt Hash Generator: PHP and Laravel compatible $2y$
+  hash generation with selectable cost, plus verification
+  for $2y$, $2b$ and $2a$ hashes. Passwords are never saved.
+- Website pages for the new tools, with SEO content and
+  sitemap entries generated from the shared tool registry.
+
 ## [1.0.5] — 2026-11-04
 
 ### Fixed

@@ -243,6 +243,17 @@
       '<path d="M13 4v16"/>' +
       '<path d="M17 4v16"/>' +
       '<path d="M19 4H9.5a4.5 4.5 0 0 0 0 9H13"/>',
+
+    /* Users (fake data records) */
+    users:
+      '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>' +
+      '<circle cx="9" cy="7" r="4"/>' +
+      '<path d="M22 21v-2a4 4 0 0 0-3-3.87"/>' +
+      '<path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+
+    /* Bookmark (saved snippets) */
+    bookmark:
+      '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
   };
 
   /**

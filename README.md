@@ -32,8 +32,8 @@ A curated set of utilities covering the things developers reach for every day:
 
 - Working with structured data
 - Decoding, encoding, and converting values
-- Generating secure identifiers and passwords
-- Inspecting, comparing, and transforming text
+- Generating secure identifiers, passwords, and realistic test records
+- Inspecting, comparing, transforming, and saving reusable text
 - Testing patterns and expressions
 - Converting timestamps and dates
 - Exploring color
@@ -50,7 +50,7 @@ Built with simplicity as a feature, not a compromise.
 
 - **Manifest V3** for modern Chrome extension standards
 - **HTML, CSS, and vanilla JavaScript** with no framework overhead
-- **Chrome Storage API** for local preferences only
+- **Chrome Storage API** for local preferences and explicitly saved snippets
 - **Web Crypto API** for cryptographic operations
 - **Sora** for UI text and **JetBrains Mono** for code and data, both bundled locally as variable fonts
 - **No build step** so the source you read is the source that runs

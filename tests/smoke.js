@@ -106,12 +106,14 @@ async function main() {
   await tick(200);
 
   const doc = window.document;
-  check("sidebar shell renders", !!doc.querySelector(".dt-sidebar"));
-  check("home grid lists all tools", doc.querySelectorAll(".dt-tool-card").length >= 36);
-  check("footer version matches manifest", doc.body.textContent.includes(manifest.version));
-
   const ids = window.eval("DT.core.registry.all().map(t => t.id)");
-  check("registry holds 36 tools", ids.length === 36);
+  check("sidebar shell renders", !!doc.querySelector(".dt-sidebar"));
+  check("home grid lists all tools", doc.querySelectorAll(".dt-tool-card").length === ids.length);
+  check("footer version matches manifest", doc.body.textContent.includes(manifest.version));
+  check(
+    "registry includes the new tools",
+    ["fakedata", "snippets", "bcrypt"].every((id) => ids.includes(id)),
+  );
 
   const errs = [];
   for (const id of ids) {
@@ -221,6 +223,139 @@ async function main() {
   setVal(ws().querySelector("#dt-slug-input"), "Café Über: A Beginner's Guide!");
   await tick(10);
   check("slug transliterates", ws().querySelector("#dt-slug-output").value === "cafe-uber-a-beginner-s-guide");
+
+  /* --- Fake Data Generator: fields, safe values, export formats --- */
+  window.eval("DT.core.router.go('tool', { toolId: 'fakedata' })");
+  await tick(20);
+  const fakeRows = JSON.parse(ws().querySelector("#dt-fakedata-output").value);
+  check("fake data generates selected rows", fakeRows.length === 10);
+  check(
+    "fake data emails and phones are safe",
+    fakeRows.every(
+      (row) =>
+        row.email.endsWith("@example.com") &&
+        /^\+1 555-01\d{2}$/.test(row.phone) &&
+        /^[0-9a-f-]{36}$/.test(row.uuid),
+    ),
+  );
+  const companyField = ws().querySelector("#dt-fakedata-field-company");
+  companyField.checked = false;
+  companyField.dispatchEvent(new window.Event("change", { bubbles: true }));
+  check(
+    "fake data field ticks change output",
+    !("company" in JSON.parse(ws().querySelector("#dt-fakedata-output").value)[0]),
+  );
+  setVal(ws().querySelector("#dt-fakedata-format"), "csv", "change");
+  check(
+    "fake data CSV header follows fields",
+    ws().querySelector("#dt-fakedata-output").value.startsWith("name,email,phone,city,country,date,uuid\n"),
+  );
+  setVal(ws().querySelector("#dt-fakedata-table"), "seed_users");
+  setVal(ws().querySelector("#dt-fakedata-format"), "sql", "change");
+  check(
+    "fake data SQL insert uses table name",
+    ws().querySelector("#dt-fakedata-output").value.startsWith(
+      "INSERT INTO seed_users (name, email, phone, city, country, date, uuid) VALUES",
+    ),
+  );
+
+  /* --- Saved Snippets: save, search, pin, edit, import, delete --- */
+  window.eval("DT.core.router.go('tool', { toolId: 'snippets' })");
+  await tick(40);
+  setVal(ws().querySelector("#dt-snippets-title"), "Deploy command");
+  setVal(ws().querySelector("#dt-snippets-tag"), "Laravel");
+  setVal(ws().querySelector("#dt-snippets-content"), "php artisan migrate --force");
+  btnByText(ws(), "Save snippet").click();
+  await tick(20);
+  check("snippets save to local storage", (store["dt:snippets:v1"] || []).length === 1);
+  check("snippets list shows saved item", ws().textContent.includes("Deploy command"));
+  setVal(ws().querySelector("#dt-snippets-search"), "missing");
+  check("snippets search filters list", ws().textContent.includes("No matching snippets"));
+  setVal(ws().querySelector("#dt-snippets-search"), "artisan");
+  check("snippets search matches content", ws().textContent.includes("Deploy command"));
+  ws().querySelector('button[data-action="pin"]').click();
+  await tick(10);
+  check("snippets pin persists", store["dt:snippets:v1"][0].pinned === true);
+  ws().querySelector('button[data-action="edit"]').click();
+  setVal(ws().querySelector("#dt-snippets-title"), "Production deploy");
+  btnByText(ws(), "Update snippet").click();
+  await tick(10);
+  check("snippets edit updates title", ws().textContent.includes("Production deploy"));
+
+  const importFile = new window.File(
+    [JSON.stringify({
+      version: 1,
+      snippets: [{ title: "Imported note", tag: "Ops", content: "echo imported" }],
+    })],
+    "snippets.json",
+    { type: "application/json" },
+  );
+  const importInput = ws().querySelector("#dt-snippets-import-file");
+  Object.defineProperty(importInput, "files", {
+    value: [importFile],
+    configurable: true,
+  });
+  importInput.dispatchEvent(new window.Event("change", { bubbles: true }));
+  await tick(60);
+  setVal(ws().querySelector("#dt-snippets-search"), "");
+  check(
+    "snippets import merges backup",
+    store["dt:snippets:v1"].length === 2 && ws().textContent.includes("Imported note"),
+  );
+
+  setVal(ws().querySelector("#dt-snippets-search"), "Production");
+  ws().querySelector('button[data-action="delete"]').click();
+  await tick(30);
+  const confirmDelete = [...doc.querySelectorAll(".dt-confirm__actions button")]
+    .find((b) => b.textContent.trim() === "Delete");
+  check("snippets delete asks for confirmation", !!confirmDelete);
+  confirmDelete.click();
+  await tick(30);
+  check(
+    "snippets delete removes only confirmed item",
+    store["dt:snippets:v1"].length === 1 &&
+      store["dt:snippets:v1"][0].title === "Imported note",
+  );
+
+  /* --- bcrypt: generate, verify, and a PHP known-answer hash --- */
+  window.eval("DT.core.router.go('tool', { toolId: 'bcrypt' })");
+  await tick(20);
+  check("bcrypt default cost is 12", ws().querySelector("#dt-bcrypt-rounds").value === "12");
+  setVal(ws().querySelector("#dt-bcrypt-rounds"), "4", "change");
+  setVal(ws().querySelector("#dt-bcrypt-password"), "correct horse battery staple");
+  btnByText(ws(), "Generate hash").click();
+  await tick(500);
+  const generatedHash = ws().querySelector("#dt-bcrypt-output").value;
+  check(
+    "bcrypt generates a PHP style hash",
+    /^\$2y\$04\$[./A-Za-z0-9]{53}$/.test(generatedHash) && generatedHash.length === 60,
+  );
+  setVal(ws().querySelector("#dt-bcrypt-verify-password"), "correct horse battery staple");
+  setVal(ws().querySelector("#dt-bcrypt-verify-hash"), generatedHash);
+  btnByText(ws(), "Verify password").click();
+  await tick(300);
+  check(
+    "bcrypt verifies generated hash",
+    ws().querySelector("#dt-bcrypt-verify-result").textContent.includes("Match."),
+  );
+  setVal(ws().querySelector("#dt-bcrypt-verify-password"), "wrong password");
+  btnByText(ws(), "Verify password").click();
+  await tick(300);
+  check(
+    "bcrypt rejects wrong password",
+    ws().querySelector("#dt-bcrypt-verify-result").textContent.includes("No match."),
+  );
+  setVal(ws().querySelector("#dt-bcrypt-verify-password"), "abc");
+  setVal(
+    ws().querySelector("#dt-bcrypt-verify-hash"),
+    "$2y$06$.rCVZVOThsIa97pEDOxvGuTzqYkdMztoXie/oZlqLnKvY4uyJRUAu",
+  );
+  btnByText(ws(), "Verify password").click();
+  await tick(300);
+  check(
+    "bcrypt verifies PHP known-answer hash",
+    ws().querySelector("#dt-bcrypt-verify-result").textContent.includes("Match."),
+  );
 
   console.log("SMOKE PASS " + pass + " FAIL " + fail);
   if (failed.length) console.log("FAILED: " + failed.join(" | "));

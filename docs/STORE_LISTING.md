@@ -28,8 +28,9 @@ Install it, pin it, and retire the dozen ad filled utility sites for good.
 ## Permission justifications (dashboard asks per permission)
 
 - **storage:** Saves your preferences (theme, favorites), recent
-  tools and per-tool inputs locally so the toolkit reopens the way
-  you left it. Nothing is synced or sent anywhere.
+  tools, per-tool inputs and snippets you explicitly save locally
+  so the toolkit reopens the way you left it. Nothing is synced
+  or sent anywhere.
 - **system.display:** Used only to center the toolkit window on the
   monitor you are actively using when you open it.
 - **contextMenus:** The contextMenus permission is used to add a right-click menu for the extension. It provides two things: a shortcut to open the Developer Toolkit window or Side Panel, and, when the user selects text on a page, an option to send that selected text directly into a relevant tool such as the JWT decoder, Base64 decoder, URL decoder, or hash generator. The menu is created entirely locally. The selected text is passed only to the extension's own pages on the user's device; it is never transmitted, stored on a server, or shared with any third party.

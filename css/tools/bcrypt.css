@@ -1,0 +1,102 @@
+/* ============================================================
+ * File: css/tools/bcrypt.css
+ * Module: Tool CSS: bcrypt Hash Generator
+ * Purpose: Password rows, controls, status and verify result.
+ * ============================================================ */
+
+.dt-bcrypt-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.dt-bcrypt-password-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dt-bcrypt-password-row .dt-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dt-bcrypt-password-row .dt-btn {
+  flex: 0 0 auto;
+}
+
+.dt-bcrypt-controls {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dt-bcrypt-control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dt-bcrypt-control .dt-select {
+  width: 132px;
+}
+
+.dt-bcrypt-body .dt-textarea {
+  min-height: 76px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dt-bcrypt-status {
+  min-height: 18px;
+  color: var(--color-text-muted);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-snug);
+}
+
+.dt-bcrypt-result {
+  display: none;
+  padding: var(--space-3);
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+}
+
+.dt-bcrypt-result:not(:empty) {
+  display: block;
+}
+
+.dt-bcrypt-result--match {
+  border-color: var(--color-success);
+  background-color: var(--color-success-soft);
+  color: var(--color-text);
+}
+
+.dt-bcrypt-result--mismatch {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-soft);
+  color: var(--color-text);
+}
+
+@media (max-width: 560px) {
+  .dt-bcrypt-controls {
+    align-items: stretch;
+  }
+
+  .dt-bcrypt-control {
+    flex: 1 1 132px;
+  }
+
+  .dt-bcrypt-control .dt-select {
+    width: 100%;
+  }
+
+  .dt-bcrypt-controls .dt-btn {
+    flex: 1 1 calc(50% - 4px);
+  }
+}

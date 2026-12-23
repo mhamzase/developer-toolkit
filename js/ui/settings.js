@@ -165,7 +165,7 @@
         .open({
           title: "Clear all saved data?",
           message:
-            "This removes favorites, recents, saved inputs, and color swatches, and resets settings to defaults. This cannot be undone.",
+            "This removes favorites, recents, saved inputs, color swatches, and saved snippets, and resets settings to defaults. This cannot be undone.",
           confirmText: "Clear everything",
           cancelText: "Cancel",
           danger: true,

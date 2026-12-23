@@ -9,7 +9,7 @@
             website and for the Chrome extension.
           </p>
           <p class="z-page-meta">
-            <span class="z-page-meta__chip">Last updated: 2026-10-31</span>
+            <span class="z-page-meta__chip">Last updated: 2026-12-23</span>
           </p>
         </div>
 
@@ -31,17 +31,19 @@
           <article class="z-about-card z-reveal">
             <h2>What stays on your device</h2>
             <p>
-              Your theme choice, settings, favorites, recents, and
+              Your theme choice, settings, favorites, recents,
               preferences saved by some tools (for example, colors you
-              picked in the color tools) are stored in your browser's
-              local storage, on your device only. They never leave the
-              device, and you can delete them at any time by clearing
-              the site's data in your browser settings.
+              picked in the color tools), and snippets you explicitly
+              save are stored in your browser's local storage, on your
+              device only. They never leave the device, and you can
+              delete them at any time by clearing the site's data in
+              your browser settings.
             </p>
             <p>
               Sensitive tools, such as the JWT Decoder, the JWT Signer,
-              the Hash Generator, the Password Generator, and AES
-              Encrypt / Decrypt, do not save their input at all.
+              the Hash Generator, the Password Generator, the bcrypt
+              Hash Generator, and AES Encrypt / Decrypt, do not save
+              their input at all.
               Anything you paste into them is gone when you close
               the tab.
             </p>
@@ -55,7 +57,7 @@
               permissions, each for a visible feature:
             </p>
             <ul>
-              <li><strong>storage</strong>: saves your preferences locally, such as theme, favorites, and recents.</li>
+              <li><strong>storage</strong>: saves your preferences and explicitly saved snippets locally, such as theme, favorites, and recents.</li>
               <li><strong>system.display</strong>: opens the extension window centered on your active screen.</li>
               <li><strong>contextMenus</strong>: adds right-click entries to open the toolkit, send selected text to a tool, or transform and generate right on the page, locally.</li>
               <li><strong>sidePanel</strong>: lets the toolkit open docked in Chrome's Side Panel when you ask for it.</li>

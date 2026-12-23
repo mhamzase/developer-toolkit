@@ -15,7 +15,7 @@
  *   - dist/tools                 every tool with live search
  *   - dist/about, dist/contact, dist/privacy, dist/support,
  *                                dist/404.html
- *   - dist/sitemap.xml           every page (57 URLs)
+ *   - dist/sitemap.xml           every generated page
  *   - dist/robots.txt            allow all + sitemap line
  * plus copies of the extension runtime files the site needs
  * (js, css, fonts, icons) and the site assets from site/src/
@@ -93,13 +93,16 @@ const SLUGS = {
   text: "text-tools",
   lorem: "lorem-ipsum-generator",
   http: "http-status-codes",
+  fakedata: "fake-data-generator",
+  snippets: "saved-snippets",
+  bcrypt: "bcrypt-generator",
 };
 
 /* Extension runtime files the website loads, in popup.html order.
  * Deliberately excluded: popup-shell-only core (theme, prefs,
  * router, app) and UI (header, nav, grid, toolview, palette,
- * confirm, help, welcome, settings, footer). The site provides its
- * own shell and mounts each page's single tool via web-boot.js. */
+ * help, welcome, settings, footer). The site provides its own
+ * shell and mounts each page's single tool via web-boot.js. */
 const RUNTIME_JS = [
   "js/utils/escape.js",
   "js/utils/debounce.js",
@@ -115,6 +118,7 @@ const RUNTIME_JS = [
   "js/ui/dom.js",
   "js/ui/panel.js",
   "js/ui/toast.js",
+  "js/ui/confirm.js",
   "js/ui/dl-button.js",
   "js/ui/filedrop.js",
 ];
@@ -277,12 +281,12 @@ const FAQ = [
 
 const CATEGORY_INTRO = {
   Data: "Data tools help you work with the formats developers touch every day: JSON, YAML, XML, SQL and CSS. Format and validate messy payloads, convert between formats, query documents and generate matching types, all locally in your browser, so real payloads from real systems never leave your machine.",
-  Security: "Security tools for tokens, hashes and encrypted text. Decode and sign JWTs, generate MD5 and SHA hashes with HMAC, and encrypt text with AES-256-GCM. These are exactly the jobs you should never paste into a random server, so everything here runs on your device only.",
+  Security: "Security tools for tokens, hashes, passwords and encrypted text. Decode and sign JWTs, generate MD5 and SHA hashes with HMAC, create and verify bcrypt password hashes, and encrypt text with AES-256-GCM. These are exactly the jobs you should never paste into a random server, so everything here runs on your device only.",
   Encoding: "Encoding tools convert text between the representations the web uses: Base64, URL percent encoding and HTML entities. Useful for debugging data URIs, query strings, headers and markup, with UTF-8 handled correctly throughout.",
-  Generators: "Generators create the values your code and designs need: UUIDs, ULIDs and Nano IDs, strong passwords and passphrases, QR codes, and complete favicon sets. Values are created with the browser crypto APIs where randomness matters, and nothing is sent anywhere.",
+  Generators: "Generators create the values your code and designs need: UUIDs, ULIDs and Nano IDs, strong passwords and passphrases, realistic test records, QR codes, and complete favicon sets. Values are created with the browser crypto APIs where randomness matters, and nothing is sent anywhere.",
   Conversion: "Conversion tools translate everyday values between units and formats: Unix timestamps to readable dates, text between letter cases, and images between PNG, JPEG and WebP with resizing and compression. Quick answers without a spreadsheet or a script.",
   Color: "Color tools for design and front end work: convert between HEX, RGB, HSL and OKLCH, check WCAG contrast ratios, generate tints and shades, and build CSS gradients visually, then copy the values straight into your stylesheet.",
-  Text: "Text tools handle the small jobs that interrupt bigger work: counting words and characters, comparing two texts, cleaning up line lists, generating placeholder copy and meta tags, previewing Markdown and turning headings into clean URL slugs.",
+  Text: "Text tools handle the small jobs that interrupt bigger work: counting words and characters, comparing two texts, cleaning up line lists, saving reusable snippets, generating placeholder copy and meta tags, previewing Markdown and turning headings into clean URL slugs.",
   Regex: "The Regex category is home to the Regex Tester: build a pattern, watch matches highlight as you type, inspect capture groups and test replacements. It uses the JavaScript regex engine, so what you test is exactly what your code will do.",
   Reference: "Reference tools give you fast, searchable answers you would otherwise have to look up: every HTTP status code, cron expressions translated into plain words, Unix file permissions built visually, and IPv4 subnet maths worked out for you.",
 };
@@ -760,6 +764,45 @@ const CONTENT = {
       "Each step down in prefix size doubles the address count; each step up halves it.",
       "A /32 is a single host, which is why firewall rules use it for one machine.",
       "Cloud VPC ranges cannot overlap; working the ranges out here first prevents painful rebuilds.",
+    ],
+  },
+  fakedata: {
+    intro: "The Fake Data Generator creates realistic test records for development, demos and database seeding. Choose the fields and row count, then copy or download the result as JSON, CSV or a SQL INSERT statement. Names, companies, places, dates and UUIDs are generated locally, so test data never has to come from a real customer list.",
+    howTo: [
+      "Tick the fields your test records need and choose how many rows to create.",
+      "Pick JSON, CSV or SQL insert, and set the table name when using SQL.",
+      "Generate a fresh set, then copy it or download it for your project.",
+    ],
+    points: [
+      "Email addresses always use example.com, so a test message cannot reach a real person by mistake.",
+      "Phone numbers use the reserved fictional 555-01xx range instead of real subscriber numbers.",
+      "City and country are generated as a matching pair, which keeps seed data believable.",
+    ],
+  },
+  snippets: {
+    intro: "Saved Snippets keeps the commands, queries, prompts and text blocks you reuse again and again in one searchable place. Add a title and tag, pin the important ones, and copy any snippet in one click. Your library is stored only in this browser, with JSON export and import for backup or moving to another device.",
+    howTo: [
+      "Give the snippet a title, add an optional tag, and paste the code or text.",
+      "Search by title, tag or content when you need it again.",
+      "Copy it in one click, pin it for quick access, or export the library as a JSON backup.",
+    ],
+    points: [
+      "Snippets are stored locally on this device, not in an account or on a server.",
+      "Pinned snippets stay at the top, ahead of the rest of the library.",
+      "Import merges a backup into the current library instead of replacing it.",
+    ],
+  },
+  bcrypt: {
+    intro: "The bcrypt Hash Generator creates and verifies bcrypt password hashes in the $2y$ format used by PHP and Laravel. Choose a cost, generate a hash for a seed user or test account, or paste an existing hash to check whether a password matches. The password is processed locally and is never saved or sent anywhere.",
+    howTo: [
+      "Enter the password and choose a bcrypt cost. Cost 12 is the default.",
+      "Generate the hash and copy it into your seed data, config or test fixture.",
+      "To check a password, paste it with an existing bcrypt hash and choose Verify password.",
+    ],
+    points: [
+      "Generated hashes use the PHP and Laravel compatible $2y$ format with a fresh random salt.",
+      "Verification also accepts $2b$ and $2a$ hashes.",
+      "bcrypt uses only the first 72 bytes of a password, matching PHP behaviour.",
     ],
   },
 };

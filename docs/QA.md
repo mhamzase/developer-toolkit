@@ -13,7 +13,7 @@ Run this before every release.
 - [ ] Toggle flips to dark
 - [ ] Settings → Theme offers Light / Dark / System; System follows the OS live
 - [ ] Reload window → theme mode persists
-- [ ] All 36 tools readable in both themes
+- [ ] All tools readable in both themes
 - [ ] Scrollbars are styled in both themes
 
 ## 3. Shell (sidebar)
@@ -239,6 +239,22 @@ Run this before every release.
 
 ### Meta Tag Generator
 - [ ] Title counter turns red past 60 chars, description past 160; output escapes quotes; the preview card follows title, description and image
+
+### Fake Data Generator
+- [ ] Field ticks and row count change the generated records; JSON, CSV and SQL insert formats all copy and download
+- [ ] Every email uses example.com and every phone uses the fictional 555-01xx range
+- [ ] The SQL table name is used in the INSERT statement and an invalid name falls back safely
+
+### Saved Snippets
+- [ ] Save, search, pin, edit and one-click copy work; pinned snippets stay at the top
+- [ ] Delete asks for confirmation before removing a snippet
+- [ ] Export downloads a JSON backup and Import merges it back without replacing the current library
+- [ ] Snippets survive closing and reopening the extension or website tab
+
+### bcrypt Hash Generator
+- [ ] A generated hash starts with $2y$, uses the selected cost, and verifies with the same password
+- [ ] A wrong password reports no match; a malformed hash shows a clear error
+- [ ] A PHP or Laravel generated hash verifies correctly
 
 ## 4c. Platform integrations (Phase 3, Chrome only)
 - [ ] `npm install && npm test` smoke suite is green

@@ -102,6 +102,7 @@
             DT.core.storage.remove("dt:recents"),
             DT.core.storage.remove("dt:favorites"),
             DT.core.storage.remove("dt:colors"),
+            DT.core.storage.remove("dt:snippets:v1"),
             DT.core.storage.remove(SETTINGS_KEY),
           ]);
         })
