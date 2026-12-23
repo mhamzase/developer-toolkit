@@ -1,4 +1,4 @@
-# Chrome Web Store listing (v1.0.5)
+# Chrome Web Store listing (v1.0.6)
 
 Copy for the Developer Dashboard, ready to paste. Anything marked
 [TODO] needs a human action (screenshots, dashboard answers).
@@ -17,7 +17,7 @@ Developer tools that run entirely in your browser. Free, fully offline and priva
 
 Your browser is where you do your work, so the tools you use every day should live there too.
 
-Whatever the job, it is probably already here. Format and validate the data in front of you, decode a token to see what is inside it, test a pattern before you trust it, or generate the password, code or schedule you need and move on. The everyday text, encoding, color and conversion jobs are covered too, along with quick references for the small things you should never have to search for. And the toolkit keeps growing, with new tools added regularly.
+Whatever the job, it is probably already here. Format and validate the data in front of you, decode a token to see what is inside it, test a pattern before you trust it, or generate the password, code or schedule you need and move on. Save the commands you reuse, create realistic test records, check a password hash or two-factor code, and clean up a configuration file without sending its secrets anywhere. The everyday text, encoding, color and conversion jobs are covered too, along with quick references for the small things you should never have to search for. And the toolkit keeps growing, with new tools added regularly.
 
 It is built to feel like a real app, not a cramped little popup. Open it in its own resizable window or dock it in Chrome's Side Panel. Choose a light, dark or system theme, pin the tools you use most as favorites, and reach anything instantly with search, a command palette, the keyboard, or a right click on selected text. Every tool is designed the same calm way, so once you know one, you know them all. It even opens where you left it, the way a tool you rely on should.
 
@@ -47,17 +47,19 @@ Install it, pin it, and retire the dozen ad filled utility sites for good.
 
 ## Graphics checklist
 
-- [x] Store icon: `assets/icons/icon128.png` (128x128), new 3D style mark from `assets/icons/icon.svg`
+- [x] Store icon: `assets/icons/icon128.png` (128x128), lavender
+  brace-Z mark on the indigo-to-violet tile
 - [x] Screenshots (1280x800, designed compositions rendered
-  from the real app, kept in ~/workspace/store-screenshots/):
-  1. 1-hero-home.png: home grid, light theme, gradient headline
-  2. 2-json-formatter.png: formatted output plus tree view
-  3. 3-qr-generator.png: QR generator with a code rendered
-  4. 4-side-panel-jwt.png: Side Panel dock with a decoded JWT
-  5. 5-cron-dark.png: dark theme, Cron meaning and fields
+  from the real v1.0.6 app, kept in
+  ~/workspace/store-screenshots/v106-final/):
+  1. 1-hero-home.png: home grid with the new tools in Favorites
+  2. 2-saved-snippets.png: pinned snippet library
+  3. 3-totp-generator.png: live two-factor code and setup
+  4. 4-env-editor.png: masked environment variables
+  5. 5-fake-data-generator.png: generated test records
 - [x] Small promo tile 440x280 and marquee 1400x560 (in
-  ~/workspace/store-screenshots/: promo-small-440x280.png,
-  promo-marquee-1400x560.png)
+  ~/workspace/store-screenshots/v106-final/:
+  promo-small-440x280.png, promo-marquee-1400x560.png)
 
 ## Submission notes
 
@@ -66,3 +68,14 @@ Install it, pin it, and retire the dozen ad filled utility sites for good.
 - Before zipping for upload, run `npm install && npm test` and make
   sure the smoke suite is green, then walk the manual checklist in
   `docs/QA.md`.
+- Release order: local test on dev, merge dev to master on Hamza's
+  explicit order, verify the live website and privacy page, then
+  submit in the Chrome Web Store dashboard.
+- In the dashboard, paste the Summary and Detailed description
+  above, save the draft, upload the v1.0.6 package, replace the
+  screenshots and promo images with the v106-final set, confirm
+  the privacy answers, and submit for review. Do not appeal the
+  earlier v1.0.5 listing rejection; this corrected copy replaces it.
+- Homepage URL: https://devtoolkit-zase.pages.dev/
+- Privacy URL: https://devtoolkit-zase.pages.dev/privacy/
+- Support URL: https://devtoolkit-zase.pages.dev/contact/

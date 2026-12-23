@@ -2,7 +2,7 @@
 
 All notable changes to Developer Toolkit.
 
-## [Unreleased]
+## [1.0.6] - 2026-12-23
 
 ### Added
 - Fake Data Generator: realistic local test records with

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Developer Toolkit by Zase: JSON, JWT, Regex & More",
   "short_name": "Dev Toolkit",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Developer tools that run entirely in your browser. Free, fully offline and private: nothing you paste ever leaves your device.",
   "action": {
     "default_title": "Open Developer Toolkit"
